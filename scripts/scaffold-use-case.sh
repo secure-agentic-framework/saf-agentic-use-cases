@@ -6,7 +6,7 @@ set -euo pipefail
 #
 # Usage:
 #   ./scripts/scaffold-use-case.sh \
-#     --id SAFE-UC-0034 \
+#     --id SAF-UC-0034 \
 #     --title "Supply chain prediction assistant" \
 #     --summary "Predict supply chain disruptions ..." \
 #     --naics '[{"code":"48-49","name":"Transportation and Warehousing"}]' \
@@ -17,7 +17,7 @@ set -euo pipefail
 
 # ── Parse arguments ──────────────────────────────────────────────────────────
 
-SAFE_UC_ID=""
+SAF_UC_ID=""
 TITLE=""
 SUMMARY=""
 NAICS_JSON=""
@@ -27,7 +27,7 @@ DATE=""
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --id)       SAFE_UC_ID="$2"; shift 2 ;;
+    --id)       SAF_UC_ID="$2"; shift 2 ;;
     --title)    TITLE="$2";      shift 2 ;;
     --summary)  SUMMARY="$2";    shift 2 ;;
     --naics)    NAICS_JSON="$2"; shift 2 ;;
@@ -40,7 +40,7 @@ done
 
 # ── Validate inputs ──────────────────────────────────────────────────────────
 
-: "${SAFE_UC_ID:?Missing --id}"
+: "${SAF_UC_ID:?Missing --id}"
 : "${TITLE:?Missing --title}"
 : "${SUMMARY:?Missing --summary}"
 : "${NAICS_JSON:?Missing --naics}"
@@ -48,7 +48,7 @@ done
 : "${AUTHOR:?Missing --author}"
 : "${DATE:?Missing --date}"
 
-[[ "$SAFE_UC_ID" =~ ^SAFE-UC-[0-9]{4}$ ]] || { echo "Invalid ID format: $SAFE_UC_ID" >&2; exit 1; }
+[[ "$SAF_UC_ID" =~ ^SAF-UC-[0-9]{4}$ ]] || { echo "Invalid ID format: $SAF_UC_ID" >&2; exit 1; }
 echo "$NAICS_JSON" | jq -e 'type == "array" and length > 0' >/dev/null 2>&1 || { echo "Invalid NAICS JSON" >&2; exit 1; }
 
 # ── Setup paths ──────────────────────────────────────────────────────────────
@@ -58,7 +58,7 @@ cd "$ROOT_DIR"
 
 REGISTRY_FILE="use-cases.naics2022.crosswalk.json"
 README_FILE="README.md"
-UC_DIR="use-cases/${SAFE_UC_ID}"
+UC_DIR="use-cases/${SAF_UC_ID}"
 
 if [[ -d "$UC_DIR" ]]; then
   echo "Directory already exists: $UC_DIR" >&2
@@ -112,13 +112,13 @@ EVIDENCE_LINES="${EVIDENCE_LINES#$'\n'}"
 cat > "${UC_DIR}/README.md" << SEEDEOF
 # ${TITLE}
 
-> Seed page for **SAFE-AUCA**. Expand this into a full analysis using [\`templates/use-case-template.md\`](../../templates/use-case-template.md).
+> Seed page for **SAF-AUCA**. Expand this into a full analysis using [\`templates/use-case-template.md\`](../../templates/use-case-template.md).
 
 ## Metadata
 
 | Field | Value |
 |---|---|
-| **SAFE Use Case ID** | \`${SAFE_UC_ID}\` |
+| **SAF Use Case ID** | \`${SAF_UC_ID}\` |
 | **Status** | \`seed\` |
 | **NAICS 2022** | \`${NAICS_DISPLAY}\` |
 | **Last updated** | \`${DATE}\` |
@@ -136,9 +136,9 @@ ${SUMMARY}
 - **In scope:** TBD
 - **Out of scope:** TBD
 
-## SAFE-MCP Mapping (Seed Skeleton)
+## SAF-MCP Mapping (Seed Skeleton)
 
-| Kill-chain stage | Failure/attack pattern | SAFE-MCP technique(s) | Recommended controls | Tests |
+| Kill-chain stage | Failure/attack pattern | SAF-MCP technique(s) | Recommended controls | Tests |
 |---|---|---|---|---|
 | TBD | TBD | TBD | TBD | TBD |
 
@@ -151,9 +151,9 @@ SEEDEOF
 # ── 5. Append to registry JSON ──────────────────────────────────────────────
 
 REGISTRY_ENTRY=$(jq -n \
-  --arg id "$SAFE_UC_ID" \
+  --arg id "$SAF_UC_ID" \
   --arg title "$TITLE" \
-  --arg repo_path "use-cases/${SAFE_UC_ID}/README.md" \
+  --arg repo_path "use-cases/${SAF_UC_ID}/README.md" \
   --argjson naics "$NAICS_JSON" \
   --arg summary "$SUMMARY" \
   '{id: $id, title: $title, status: "seed", repo_path: $repo_path, naics_2022: $naics, summary: $summary}')
@@ -177,11 +177,11 @@ for i in $(seq 0 $((NAICS_COUNT - 1))); do
   NAICS_TABLE_COL="${NAICS_TABLE_COL}[${NAME} (${DISPLAY_CODE})][${SLUG}]"
 done
 
-TABLE_ROW="| [${SAFE_UC_ID}](use-cases/${SAFE_UC_ID}/) | ${TITLE} | ${NAICS_TABLE_COL} | Seed |"
+TABLE_ROW="| [${SAF_UC_ID}](use-cases/${SAF_UC_ID}/) | ${TITLE} | ${NAICS_TABLE_COL} | Seed |"
 
 # Insert the new row after the last existing table row
 awk -v row="$TABLE_ROW" '
-  /^\| \[SAFE-UC-[0-9][0-9][0-9][0-9]\]\(/ { last_line = NR }
+  /^\| \[SAF-UC-[0-9][0-9][0-9][0-9]\]\(/ { last_line = NR }
   { lines[NR] = $0 }
   END {
     for (i = 1; i <= NR; i++) {
@@ -215,4 +215,4 @@ done
 trap - ERR
 rm -f "${REGISTRY_FILE}.bak" "${README_FILE}.bak"
 
-echo "Scaffold complete for ${SAFE_UC_ID}: ${TITLE}"
+echo "Scaffold complete for ${SAF_UC_ID}: ${TITLE}"

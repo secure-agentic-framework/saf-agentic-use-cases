@@ -29,10 +29,10 @@ check_registry_schema() {
   jq -e '
     type == "array" and length > 0 and
     all(.[]; 
-      (.id | type == "string" and test("^SAFE-UC-[0-9]{4}$")) and
+      (.id | type == "string" and test("^SAF-UC-[0-9]{4}$")) and
       (.title | type == "string" and length > 0) and
       (.status as $s | ($s | type == "string") and (["seed", "draft", "published"] | index($s) != null)) and
-      (.repo_path | type == "string" and test("^use-cases/SAFE-UC-[0-9]{4}/README\\.md$")) and
+      (.repo_path | type == "string" and test("^use-cases/SAF-UC-[0-9]{4}/README\\.md$")) and
       (.naics_2022 | type == "array" and length > 0 and
         all(.[]; (.code | type == "string" and length > 0) and (.name | type == "string" and length > 0))
       )
@@ -77,9 +77,9 @@ check_readme_index_consistency() {
       gsub(/^[ \t]+|[ \t]+$/, "", s)
       return s
     }
-    /^\| \[SAFE-UC-[0-9][0-9][0-9][0-9]\]\(/ {
+    /^\| \[SAF-UC-[0-9][0-9][0-9][0-9]\]\(/ {
       id = ""
-      if (match($0, /SAFE-UC-[0-9]{4}/)) {
+      if (match($0, /SAF-UC-[0-9]{4}/)) {
         id = substr($0, RSTART, RLENGTH)
       }
       title = trim($3)
@@ -105,7 +105,7 @@ check_readme_index_links() {
         gsub(/^[ \t]+|[ \t]+$/, "", s)
         return s
       }
-      /^\| \[SAFE-UC-[0-9][0-9][0-9][0-9]\]\(/ {
+      /^\| \[SAF-UC-[0-9][0-9][0-9][0-9]\]\(/ {
         col = trim($2)
         if (match(col, /\(([^)]+)\)/)) {
           path = substr(col, RSTART + 1, RLENGTH - 2)
