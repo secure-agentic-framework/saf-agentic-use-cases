@@ -1,5 +1,5 @@
 name: Propose New Use Case
-description: Propose a new SAFE use case that is not yet listed in the registry
+description: Propose a new SAF use case that is not yet listed in the registry
 title: "[Proposal] "
 labels:
   - use-case
@@ -10,7 +10,7 @@ body:
     attributes:
       value: |
         **Thanks for proposing a new use case!** Here's what happens next:
-        1. Automation assigns the next available `SAFE-UC-XXXX` ID and updates this issue.
+        1. Automation assigns the next available `SAF-UC-XXXX` ID and updates this issue.
         2. A maintainer reviews your proposal and comments `/accept` when ready.
         3. A scaffold PR is created with the seed README, registry entry, and index row — assigned to you.
 

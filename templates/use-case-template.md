@@ -1,11 +1,11 @@
 # <Use case title>
 
-> **SAFE‑AUCA Use Case Template**
+> **SAF‑AUCA Use Case Template**
 >
 > This document is an **industry reference guide** for a real-world agentic workflow. It explains:
 > - how the workflow works in practice (tools, data, trust boundaries, autonomy)
 > - what can go wrong (defender-friendly kill chain)
-> - how it maps to **SAFE‑MCP techniques**
+> - how it maps to **SAF‑MCP techniques**
 > - what controls + tests make it safer
 >
 > **Defender-friendly only:** do **not** include operational exploit steps, payloads, or step-by-step attack instructions.  
@@ -17,7 +17,7 @@
 
 | Field | Value |
 |---|---|
-| **SAFE Use Case ID** | `SAFE-UC-____` |
+| **SAF Use Case ID** | `SAF-UC-____` |
 | **Status** | `seed` / `draft` / `published` |
 | **NAICS 2022** | `<code>, <code>, ...` |
 | **Last updated** | `YYYY-MM-DD` |
@@ -40,7 +40,7 @@ If you’re converting a `seed` into a first `draft`, aim to complete:
 - Architecture (tools + trust boundaries + inputs)
 - Operating modes
 - Kill-chain table
-- SAFE‑MCP mapping table (technique IDs may be `TBD` initially)
+- SAF‑MCP mapping table (technique IDs may be `TBD` initially)
 - Contributors + Version History (add your initial row)
 
 ---
@@ -211,15 +211,15 @@ Describe how risk changes across autonomy levels.
 
 ---
 
-## 8. SAFE‑MCP mapping (kill-chain → techniques → controls → tests)
+## 8. SAF‑MCP mapping (kill-chain → techniques → controls → tests)
 
-> Goal: make SAFE‑MCP actionable in this workflow.  
-> Use SAFE‑MCP technique IDs like `SAFE-T2107`. Prefer linking to the technique page in the SAFE‑MCP repo.
+> Goal: make SAF‑MCP actionable in this workflow.  
+> Use SAF‑MCP technique IDs like `SAF-T2107`. Prefer linking to the technique page in the SAF‑MCP repo.
 
-| Kill-chain stage | Failure/attack pattern (defender-friendly) | SAFE‑MCP technique(s) | Recommended controls (prevent/detect/recover) | Tests (how to validate) |
+| Kill-chain stage | Failure/attack pattern (defender-friendly) | SAF‑MCP technique(s) | Recommended controls (prevent/detect/recover) | Tests (how to validate) |
 |---|---|---|---|---|
-| <stage> | <pattern> | `SAFE-T____` | <controls> | <tests> |
-| <stage> | <pattern> | `SAFE-T____`, `SAFE-T____` | <controls> | <tests> |
+| <stage> | <pattern> | `SAF-T____` | <controls> | <tests> |
+| <stage> | <pattern> | `SAF-T____`, `SAF-T____` | <controls> | <tests> |
 
 **Notes**
 - It’s OK if technique IDs are `TBD` in an early draft, but keep the table structure.
@@ -310,4 +310,4 @@ Summarize controls in a way implementers can copy into engineering plans.
 
 | Version | Date | Changes | Author |
 |---|---|---|---|
-| 1.0 | YYYY-MM-DD | Initial documentation of `SAFE-UC-____` use case | <Name> |
+| 1.0 | YYYY-MM-DD | Initial documentation of `SAF-UC-____` use case | <Name> |

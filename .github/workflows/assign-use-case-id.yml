@@ -33,8 +33,8 @@ jobs:
           script: |
             const fs = require("fs");
 
-            const BOT_MARKER = "<!-- safe-claim-bot -->";
-            const ID_REGEX = /SAFE-UC-\d{4}/;
+            const BOT_MARKER = "<!-- saf-claim-bot -->";
+            const ID_REGEX = /SAF-UC-\d{4}/;
 
             const issue = context.payload.issue;
             const owner = context.repo.owner;
@@ -110,20 +110,20 @@ jobs:
             };
 
             // ── Parse dropdown value ────────────────────────────────
-            // Dropdown format: "SAFE-UC-XXXX — Title"
+            // Dropdown format: "SAF-UC-XXXX — Title"
 
             const sections = parseFormSections(issue.body || "");
-            const idField = normalize(sections["SAFE Use Case ID"]);
+            const idField = normalize(sections["SAF Use Case ID"]);
 
             if (!idField) {
-              core.info("Issue body is missing SAFE Use Case ID field; skipping.");
+              core.info("Issue body is missing SAF Use Case ID field; skipping.");
               return;
             }
 
             const idMatch = idField.match(ID_REGEX);
             if (!idMatch) {
               await upsertBotComment(
-                "Hmm, couldn't find a valid `SAFE-UC-XXXX` ID in the selected value. Could you re-submit with an option from the dropdown?"
+                "Hmm, couldn't find a valid `SAF-UC-XXXX` ID in the selected value. Could you re-submit with an option from the dropdown?"
               );
               return;
             }
